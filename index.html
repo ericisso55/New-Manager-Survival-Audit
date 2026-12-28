@@ -1,0 +1,1540 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>First-Year Manager Survival Audit — 18-Question Burnout &amp; Transition Audit</title>
+<style>
+  :root {
+    --bg-page: #F0EFF4;
+    --bg-card: #FAF9FC;
+    --border-subtle: #DFDDE8;
+    --pill-bg: #E9E7F2;
+    --accent-slate: #5E577C;
+    --ink-primary: #1C1924;
+    --ink-secondary: #5E5B68;
+    --mint: #2FB59D;
+    --mint-soft: #E9F7F4;
+    --mint-dark: #22907C;
+    --amber: #C98A2E;
+    --amber-soft: #FBF5E9;
+    --red: #C24B5A;
+    --red-soft: #FBEFF1;
+    --radius-lg: 16px;
+    --radius-md: 12px;
+    --radius-sm: 8px;
+    --shadow-card: 0 8px 30px rgba(28, 25, 36, 0.05);
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background-color: var(--bg-page);
+    color: var(--ink-primary);
+    line-height: 1.6;
+    min-height: 100vh;
+    padding: 24px 16px 60px;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .container {
+    max-width: 780px;
+    margin: 0 auto;
+  }
+
+  /* Top Brand Bar */
+  .topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 20px;
+    padding: 0 4px;
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .brand-mark {
+    width: 34px;
+    height: 34px;
+    border-radius: 10px;
+    background: var(--ink-primary);
+    color: #FFFFFF;
+    font-family: Georgia, "Times New Roman", serif;
+    font-weight: 700;
+    font-size: 15px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-bottom: 3px solid var(--mint);
+  }
+
+  .brand-text {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .brand-name {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--ink-primary);
+    line-height: 1.2;
+  }
+
+  .brand-sub {
+    font-size: 12px;
+    color: var(--ink-secondary);
+  }
+
+  .status-pill {
+    font-size: 12px;
+    font-weight: 600;
+    padding: 5px 12px;
+    border-radius: 999px;
+    background: var(--pill-bg);
+    color: var(--accent-slate);
+    border: 1px solid var(--border-subtle);
+  }
+
+  .status-pill.unlocked {
+    background: var(--mint-soft);
+    color: var(--mint-dark);
+    border-color: rgba(47, 181, 157, 0.35);
+  }
+
+  /* Cards */
+  .card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-lg);
+    padding: 36px 32px;
+    box-shadow: var(--shadow-card);
+    margin-bottom: 20px;
+  }
+
+  @media (max-width: 600px) {
+    .card {
+      padding: 24px 20px;
+    }
+  }
+
+  .eyebrow {
+    display: inline-block;
+    background: var(--pill-bg);
+    color: var(--accent-slate);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    padding: 6px 14px;
+    border-radius: 999px;
+    margin-bottom: 18px;
+  }
+
+  h1, h2, h3 {
+    font-family: Georgia, "Times New Roman", serif;
+    color: var(--ink-primary);
+    font-weight: 700;
+    line-height: 1.22;
+  }
+
+  .hero-title {
+    font-size: clamp(28px, 4.5vw, 38px);
+    margin-bottom: 14px;
+    letter-spacing: -0.02em;
+  }
+
+  .hero-sub {
+    font-size: 16px;
+    color: var(--ink-secondary);
+    max-width: 610px;
+    margin: 0 auto 28px;
+  }
+
+  .hero-center {
+    text-align: center;
+  }
+
+  .pillars {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin-bottom: 28px;
+    text-align: left;
+  }
+
+  @media (max-width: 640px) {
+    .pillars {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .pillar {
+    background: #FFFFFF;
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-md);
+    padding: 16px;
+  }
+
+  .pillar-num {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--mint-dark);
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
+    margin-bottom: 4px;
+  }
+
+  .pillar-title {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--ink-primary);
+    margin-bottom: 4px;
+  }
+
+  .pillar-desc {
+    font-size: 12.5px;
+    color: var(--ink-secondary);
+    line-height: 1.45;
+  }
+
+  /* Buttons */
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    background: var(--ink-primary);
+    color: #FFFFFF;
+    border: none;
+    border-radius: 10px;
+    padding: 15px 30px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    text-decoration: none;
+    transition: transform 0.12s ease, background 0.15s ease, box-shadow 0.15s ease;
+  }
+
+  .btn-primary:hover {
+    background: #2C2738;
+    transform: translateY(-1px);
+    box-shadow: 0 6px 18px rgba(28, 25, 36, 0.14);
+  }
+
+  .btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    background: #FFFFFF;
+    color: var(--ink-primary);
+    border: 1px solid var(--border-subtle);
+    border-radius: 8px;
+    padding: 10px 16px;
+    font-size: 13.5px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.15s ease, border-color 0.15s ease;
+  }
+
+  .btn-secondary:hover {
+    background: var(--pill-bg);
+    border-color: var(--accent-slate);
+  }
+
+  .btn-mint {
+    background: var(--mint);
+    color: #FFFFFF;
+    border: none;
+    border-radius: 8px;
+    padding: 10px 16px;
+    font-size: 13.5px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.15s ease;
+  }
+
+  .btn-mint:hover {
+    background: var(--mint-dark);
+  }
+
+  .meta-note {
+    margin-top: 14px;
+    font-size: 12.5px;
+    color: var(--ink-secondary);
+  }
+
+  .credibility-note {
+    margin-top: 10px;
+    font-size: 12px;
+    color: var(--accent-slate);
+    font-style: italic;
+  }
+
+  /* Quiz UI */
+  .progress-wrap {
+    margin-bottom: 24px;
+  }
+
+  .progress-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--accent-slate);
+    margin-bottom: 8px;
+  }
+
+  .progress-track {
+    width: 100%;
+    height: 7px;
+    background: var(--pill-bg);
+    border-radius: 999px;
+    overflow: hidden;
+  }
+
+  .progress-fill {
+    height: 100%;
+    background: var(--mint);
+    border-radius: 999px;
+    transition: width 0.25s ease;
+  }
+
+  .q-dimension {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    color: var(--mint-dark);
+    background: var(--mint-soft);
+    padding: 4px 10px;
+    border-radius: 6px;
+    margin-bottom: 12px;
+  }
+
+  .q-text {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: clamp(20px, 3vw, 24px);
+    color: var(--ink-primary);
+    margin-bottom: 22px;
+    line-height: 1.35;
+  }
+
+  .options-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .option-btn {
+    width: 100%;
+    text-align: left;
+    background: #FFFFFF;
+    border: 1.5px solid var(--border-subtle);
+    border-radius: var(--radius-md);
+    padding: 15px 18px;
+    font-size: 15px;
+    color: var(--ink-primary);
+    cursor: pointer;
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    transition: border-color 0.14s ease, background 0.14s ease, transform 0.1s ease;
+  }
+
+  .option-btn:hover {
+    border-color: var(--accent-slate);
+    background: #F6F5FA;
+  }
+
+  .option-btn.selected {
+    border-color: var(--mint);
+    background: var(--mint-soft);
+  }
+
+  .option-letter {
+    flex-shrink: 0;
+    width: 24px;
+    height: 24px;
+    border-radius: 6px;
+    background: var(--pill-bg);
+    color: var(--accent-slate);
+    font-size: 12px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 1px;
+  }
+
+  .option-btn.selected .option-letter {
+    background: var(--mint);
+    color: #FFFFFF;
+  }
+
+  .quiz-nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 22px;
+    padding-top: 16px;
+    border-top: 1px solid var(--border-subtle);
+  }
+
+  /* Results UI */
+  .score-header {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    flex-wrap: wrap;
+    margin-bottom: 24px;
+  }
+
+  .score-big {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 52px;
+    font-weight: 700;
+    color: var(--ink-primary);
+    line-height: 1;
+  }
+
+  .score-big span {
+    font-size: 22px;
+    color: var(--ink-secondary);
+    font-weight: 400;
+  }
+
+  .verdict-title {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 22px;
+    font-weight: 700;
+    margin-bottom: 4px;
+  }
+
+  .verdict-sub {
+    font-size: 14px;
+    color: var(--ink-secondary);
+  }
+
+  .dim-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+    margin-bottom: 22px;
+  }
+
+  @media (max-width: 580px) {
+    .dim-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .dim-card {
+    background: #FFFFFF;
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-md);
+    padding: 15px 16px;
+  }
+
+  .dim-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-bottom: 8px;
+  }
+
+  .dim-name {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--ink-secondary);
+  }
+
+  .dim-pct {
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--ink-primary);
+  }
+
+  .dim-bar {
+    height: 6px;
+    background: var(--pill-bg);
+    border-radius: 999px;
+    overflow: hidden;
+  }
+
+  .dim-bar-fill {
+    height: 100%;
+    border-radius: 999px;
+    background: var(--mint);
+  }
+
+  .preview-box {
+    background: #FFFFFF;
+    border: 1px solid var(--border-subtle);
+    border-left: 4px solid var(--mint);
+    border-radius: var(--radius-md);
+    padding: 18px 20px;
+    margin-bottom: 22px;
+  }
+
+  .preview-label {
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.7px;
+    color: var(--mint-dark);
+    margin-bottom: 6px;
+  }
+
+  .preview-text {
+    font-size: 14.5px;
+    color: var(--ink-primary);
+  }
+
+  /* Paywall Card */
+  .paywall-box {
+    background: #FFFFFF;
+    border: 1.5px solid var(--border-subtle);
+    border-radius: var(--radius-lg);
+    padding: 26px 24px;
+    margin-top: 8px;
+  }
+
+  .paywall-title {
+    font-size: 21px;
+    margin-bottom: 8px;
+  }
+
+  .paywall-desc {
+    font-size: 14.5px;
+    color: var(--ink-secondary);
+    margin-bottom: 18px;
+  }
+
+  .unlock-row {
+    display: flex;
+    gap: 10px;
+    margin-top: 16px;
+    flex-wrap: wrap;
+  }
+
+  .code-input {
+    flex: 1;
+    min-width: 220px;
+    padding: 12px 14px;
+    border: 1px solid var(--border-subtle);
+    border-radius: 8px;
+    font-size: 14px;
+    color: var(--ink-primary);
+    background: var(--bg-card);
+  }
+
+  .code-input:focus {
+    outline: none;
+    border-color: var(--mint);
+    background: #FFFFFF;
+  }
+
+  .error-msg {
+    color: var(--red);
+    font-size: 13px;
+    margin-top: 8px;
+    display: none;
+  }
+
+  /* Unlocked Playbook Modules */
+  .playbook-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 20px;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .playbook-btn-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .module-card {
+    background: #FFFFFF;
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-lg);
+    padding: 24px;
+    margin-bottom: 18px;
+  }
+
+  .module-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 14px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--pill-bg);
+  }
+
+  .module-badge {
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    color: var(--mint-dark);
+    background: var(--mint-soft);
+    padding: 4px 10px;
+    border-radius: 999px;
+  }
+
+  .module-title {
+    font-size: 19px;
+    margin-top: 6px;
+  }
+
+  .script-block {
+    background: var(--bg-card);
+    border: 1px solid var(--border-subtle);
+    border-left: 4px solid var(--accent-slate);
+    border-radius: var(--radius-sm);
+    padding: 16px 18px;
+    margin: 12px 0;
+    font-size: 14.5px;
+    white-space: pre-line;
+    position: relative;
+  }
+
+  .script-block.mint-accent {
+    border-left-color: var(--mint);
+  }
+
+  .script-label {
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+    color: var(--accent-slate);
+    margin-bottom: 6px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .copy-mini {
+    background: #FFFFFF;
+    border: 1px solid var(--border-subtle);
+    border-radius: 6px;
+    padding: 3px 10px;
+    font-size: 11.5px;
+    font-weight: 600;
+    color: var(--ink-primary);
+    cursor: pointer;
+  }
+
+  .copy-mini:hover {
+    background: var(--pill-bg);
+  }
+
+  .pro-tip {
+    background: var(--mint-soft);
+    color: #1A5C50;
+    font-size: 13px;
+    padding: 10px 14px;
+    border-radius: 8px;
+    margin-top: 10px;
+  }
+
+  .bullet-list {
+    padding-left: 20px;
+    margin: 10px 0;
+    font-size: 14.5px;
+  }
+
+  .bullet-list li {
+    margin-bottom: 8px;
+  }
+
+  .disclaimer {
+    font-size: 12px;
+    color: var(--ink-secondary);
+    text-align: center;
+    margin-top: 24px;
+    padding: 0 12px;
+    line-height: 1.5;
+  }
+
+  .hidden {
+    display: none !important;
+  }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <!-- Top Bar -->
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-mark">MS</div>
+      <div class="brand-text">
+        <span class="brand-name">Manager Survival Audit</span>
+        <span class="brand-sub">First-Year Leadership Transition &amp; Delegation Kit</span>
+      </div>
+    </div>
+    <div id="topStatusPill" class="status-pill">18-Question Audit</div>
+  </header>
+
+  <!-- SCREEN 1: LANDING -->
+  <section id="screen-intro" class="card hero-center">
+    <div class="eyebrow">18-Question Leadership Transition Audit</div>
+    <h1 class="hero-title">First-Year Manager Survival Audit</h1>
+    <p class="hero-sub">
+      Pinpoint where your new management role is draining your hours—across delegation, former-peer boundaries, upward pressure, and weekly cadence.
+    </p>
+
+    <div class="pillars">
+      <div class="pillar">
+        <div class="pillar-num">01. Diagnosis</div>
+        <div class="pillar-title">4-Factor Burnout Score</div>
+        <div class="pillar-desc">Weighted audit across IC trap, boundary friction, upward load, and cadence.</div>
+      </div>
+      <div class="pillar">
+        <div class="pillar-num">02. Scripts</div>
+        <div class="pillar-title">3 Hard Talk Playbooks</div>
+        <div class="pillar-desc">Word-for-word phrasings for former peers, missed targets, and handing work back.</div>
+      </div>
+      <div class="pillar">
+        <div class="pillar-num">03. System</div>
+        <div class="pillar-title">1:1 &amp; Upward Pushback</div>
+        <div class="pillar-desc">Copy-paste 30-minute 1:1 agenda plus executive priority trade-off scripts.</div>
+      </div>
+    </div>
+
+    <button id="btnStart" class="btn-primary">Start 3-Minute Audit &rarr;</button>
+    <div class="meta-note">18 rapid-fire questions · Auto-advances on click · 100% private in your browser</div>
+    <div class="credibility-note">Grounded in established leadership-transition, delegation-boundary, and candid-feedback principles.</div>
+  </section>
+
+  <!-- SCREEN 2: QUIZ -->
+  <section id="screen-quiz" class="card hidden">
+    <div class="progress-wrap">
+      <div class="progress-top">
+        <span id="qCounter">Question 1 of 18</span>
+        <span id="qPercent">0%</span>
+      </div>
+      <div class="progress-track">
+        <div id="progressFill" class="progress-fill" style="width: 0%;"></div>
+      </div>
+    </div>
+
+    <div id="qDimension" class="q-dimension">Delegation &amp; IC Trap</div>
+    <h2 id="qText" class="q-text"></h2>
+    <div id="optionsList" class="options-list"></div>
+
+    <div class="quiz-nav">
+      <button id="btnPrev" class="btn-secondary">&larr; Previous</button>
+      <span style="font-size:12px; color:var(--ink-secondary);">Select an option to advance automatically</span>
+    </div>
+  </section>
+
+  <!-- SCREEN 3: RESULTS -->
+  <section id="screen-results" class="hidden">
+    <div class="card">
+      <div class="eyebrow">Audit Complete</div>
+      <div class="score-header">
+        <div class="score-big"><span id="totalScore" style="font-size:inherit;color:inherit;font-weight:700;">0</span><span>/100</span></div>
+        <div>
+          <div id="verdictTitle" class="verdict-title"></div>
+          <div id="verdictSub" class="verdict-sub">Weighted leadership sustainability score across 4 dimensions</div>
+        </div>
+      </div>
+
+      <div id="dimGrid" class="dim-grid"></div>
+
+      <div class="preview-box">
+        <div class="preview-label">Primary Transition Risk (Free Preview)</div>
+        <div id="freePreviewText" class="preview-text"></div>
+      </div>
+
+      <div style="display:flex; gap:10px; flex-wrap:wrap;">
+        <button id="btnRetake" class="btn-secondary">Retake Audit</button>
+      </div>
+    </div>
+
+    <!-- PAYWALL (Shown only when locked) -->
+    <div id="paywallCard" class="paywall-box">
+      <h2 class="paywall-title">Unlock Your Tailored Manager Survival Kit</h2>
+      <p class="paywall-desc">
+        Includes your cross-factor transition diagnosis, 3 word-for-word hard conversation scripts, copy-paste 30-minute 1:1 &amp; delegation templates, upward priority pushback scripts, and a 7-day triage &amp; 30-day cadence plan.
+      </p>
+      <a id="payhipLink" href="https://payhip.com/b/7MmsH" target="_blank" rel="noopener noreferrer" class="btn-primary">
+        Unlock Full Survival Kit on Payhip ($12.99) &rarr;
+      </a>
+
+      <div class="unlock-row">
+        <input id="codeInput" type="text" class="code-input" placeholder="Already purchased? Enter the access code from your Payhip receipt" autocomplete="off" />
+        <button id="btnUnlock" class="btn-secondary">Unlock</button>
+      </div>
+      <div id="codeError" class="error-msg">Invalid access code. Please check your Payhip Access Guide PDF and try again.</div>
+    </div>
+
+    <!-- UNLOCKED CONTENT CONTAINER (Remains empty in DOM until unlocked) -->
+    <div id="unlockedRoot"></div>
+  </section>
+
+  <p class="disclaimer">
+    Disclaimer: This audit and survival kit is an educational leadership-preparation tool grounded in established management-transition principles. It does not constitute legal, HR, or clinical mental-health advice. Always adapt these frameworks to your organization’s policies.
+  </p>
+
+</div>
+
+<script>
+(function() {
+  const ACCESS_CODE = "LEAD2026";
+  const STORAGE_ANSWERS = "mgr_survival_answers_v1";
+  const STORAGE_UNLOCKED = "mgr_survival_unlocked_v1";
+
+  const QUESTIONS = [
+    // Dimension 0: Delegation & IC Trap (5 questions)
+    {
+      dim: 0,
+      dimName: "Delegation & IC Trap",
+      text: "When a direct report turns in work that is 70% there, what do you usually do?",
+      options: [
+        { label: "Give clear, specific feedback on the gap and have them own the revision", score: 100 },
+        { label: "Walk through it together on a call so they fix it with my guidance", score: 75 },
+        { label: "Rewrite or polish the last 30% myself late at night because it’s faster", score: 25 },
+        { label: "Silently redo most of it myself to avoid an awkward conversation", score: 10 }
+      ]
+    },
+    {
+      dim: 0,
+      dimName: "Delegation & IC Trap",
+      text: "Roughly what share of your week is spent doing individual contributor (IC) execution versus coaching, unblocking, and planning?",
+      options: [
+        { label: "Under 30% IC work — my calendar reflects my new management scope", score: 100 },
+        { label: "30%–50% IC work — still a player-coach, slowly handing tasks off", score: 75 },
+        { label: "50%–75% IC work — I feel like I’m doing two full-time jobs at once", score: 30 },
+        { label: "Over 75% IC work — management happens only in scattered Slack messages", score: 10 }
+      ]
+    },
+    {
+      dim: 0,
+      dimName: "Delegation & IC Trap",
+      text: "When a teammate brings you a messy problem ('Hey, what should I do about X?'), how do you respond?",
+      options: [
+        { label: "Ask for their top 2 options and recommendation before weighing in", score: 100 },
+        { label: "Brainstorm briefly, then confirm they own the next step", score: 75 },
+        { label: "Give them the exact step-by-step answer right away to keep things moving", score: 35 },
+        { label: "Say 'Leave it with me, I’ll handle it' so they don't get stuck", score: 10 }
+      ]
+    },
+    {
+      dim: 0,
+      dimName: "Delegation & IC Trap",
+      text: "When delegating a new task, how clearly do you define the outcome, deadline, and decision authority?",
+      options: [
+        { label: "Written brief with clear definition of 'done,' deadline, and check-in point", score: 100 },
+        { label: "Explained verbally in detail, though not always written down", score: 70 },
+        { label: "High-level handoff, then I hover or check Slack constantly to be safe", score: 35 },
+        { label: "Vague handoff — I assume they'll figure it out the way I would", score: 20 }
+      ]
+    },
+    {
+      dim: 0,
+      dimName: "Delegation & IC Trap",
+      text: "If you took 5 days completely offline next month, what would happen to your team’s core deliverables?",
+      options: [
+        { label: "Runs smoothly — owners and escalation paths are clear", score: 100 },
+        { label: "Mostly fine — a few non-urgent decisions would wait for me", score: 75 },
+        { label: "Significant bottlenecks — too many approvals run through me", score: 35 },
+        { label: "Total chaos — I am the single point of failure for everything", score: 10 }
+      ]
+    },
+
+    // Dimension 1: Boundaries & Hard Talks (5 questions)
+    {
+      dim: 1,
+      dimName: "Boundaries & Hard Talks",
+      text: "If you were promoted from within the team, how clear is the boundary with former peers today?",
+      options: [
+        { label: "Clean and respected — we acknowledged the shift openly and professionally", score: 100 },
+        { label: "Mostly fine — occasional awkwardness, but standards hold", score: 75 },
+        { label: "Blurry — I soften expectations so they don't think the title went to my head", score: 30 },
+        { label: "Strained — a former peer subtly pushes back or tests my authority", score: 15 }
+      ]
+    },
+    {
+      dim: 1,
+      dimName: "Boundaries & Hard Talks",
+      text: "When a direct report misses a deadline or drops quality, how quickly do you address it directly?",
+      options: [
+        { label: "Within 48 hours — calm, specific, and focused on standards", score: 100 },
+        { label: "In our next weekly 1:1, though I sometimes sugarcoat the message", score: 65 },
+        { label: "I wait to see if it happens 2–3 more times before saying anything", score: 30 },
+        { label: "I avoid bringing it up and quietly cover the gap myself", score: 10 }
+      ]
+    },
+    {
+      dim: 1,
+      dimName: "Boundaries & Hard Talks",
+      text: "How often do you say 'yes' to team requests or exceptions just to stay liked?",
+      options: [
+        { label: "Rarely — I prioritize fairness and clarity over popularity", score: 100 },
+        { label: "Occasionally, on low-stakes items", score: 70 },
+        { label: "Frequently — I dread being seen as strict or unsupportive", score: 30 },
+        { label: "Almost always — being liked feels essential to keeping the peace", score: 10 }
+      ]
+    },
+    {
+      dim: 1,
+      dimName: "Boundaries & Hard Talks",
+      text: "Do you have a clear, written record when performance issues repeat?",
+      options: [
+        { label: "Yes — I send brief post-1:1 recaps so expectations are never a surprise", score: 100 },
+        { label: "Sometimes — I keep private notes, though not always shared with them", score: 65 },
+        { label: "Rarely — everything stays verbal until formal review season", score: 30 },
+        { label: "Never — documenting feels too harsh or bureaucratic", score: 15 }
+      ]
+    },
+    {
+      dim: 1,
+      dimName: "Boundaries & Hard Talks",
+      text: "When you need to deliver tough feedback, how confident do you feel about the exact words to use?",
+      options: [
+        { label: "Confident — I have a calm, direct structure I rely on", score: 100 },
+        { label: "Moderate — I get through it, though I overthink for days beforehand", score: 65 },
+        { label: "Low — I ramble, over-apologize, and dilute the core point", score: 30 },
+        { label: "Very low — I procrastinate hard conversations as long as possible", score: 10 }
+      ]
+    },
+
+    // Dimension 2: Upward Alignment (4 questions)
+    {
+      dim: 2,
+      dimName: "Upward Alignment",
+      text: "When your boss or an executive drops an urgent, unscheduled request on your team, what do you do?",
+      options: [
+        { label: "Present clear trade-offs ('We can do X if we pause Y — which do you prefer?')", score: 100 },
+        { label: "Push back gently if capacity is extreme, otherwise absorb it", score: 65 },
+        { label: "Say 'Sure, we’ll make it happen' and pass the stress straight to the team", score: 25 },
+        { label: "Say 'Yes' and absorb the extra work personally on evenings/weekends", score: 10 }
+      ]
+    },
+    {
+      dim: 2,
+      dimName: "Upward Alignment",
+      text: "How aligned are you and your own manager on what 'success in Year 1' actually looks like for you?",
+      options: [
+        { label: "Crystal clear — we have explicit 30/60/90-day or quarterly outcomes", score: 100 },
+        { label: "Roughly aligned — general expectations, though few hard metrics", score: 65 },
+        { label: "Unclear — I’m guessing what leadership values most", score: 30 },
+        { label: "Conflicting — they expect me to lead AND keep my old IC output at 100%", score: 15 }
+      ]
+    },
+    {
+      dim: 2,
+      dimName: "Upward Alignment",
+      text: "When leadership makes an unpopular decision you have to roll out to your team, how do you handle it?",
+      options: [
+        { label: "Explain the business context calmly and focus the team on what we control", score: 100 },
+        { label: "Deliver it neutrally, though I feel caught in the middle", score: 70 },
+        { label: "Vent with my team ('I know, upper management doesn't get it either')", score: 25 },
+        { label: "Avoid addressing the frustration and hope it blows over", score: 30 }
+      ]
+    },
+    {
+      dim: 2,
+      dimName: "Upward Alignment",
+      text: "How proactively do you flag risks, blockers, or bandwidth crunches to your boss?",
+      options: [
+        { label: "Early — with a concise summary and 2 proposed solutions", score: 100 },
+        { label: "When things get tight, though sometimes later than ideal", score: 65 },
+        { label: "Rarely — I try to fix everything quietly so I don't look overwhelmed", score: 25 },
+        { label: "Only after a deadline slips or a crisis erupts", score: 10 }
+      ]
+    },
+
+    // Dimension 3: Cadence & Burnout Buffer (4 questions)
+    {
+      dim: 3,
+      dimName: "Cadence & Burnout Buffer",
+      text: "How structured are your recurring 1:1s with direct reports?",
+      options: [
+        { label: "Consistent 30-min cadence with a shared agenda (blockers, growth, feedback)", score: 100 },
+        { label: "Regular, though they mostly turn into project status updates", score: 65 },
+        { label: "Frequently rescheduled or canceled when busy", score: 30 },
+        { label: "Ad hoc — we only talk when something breaks", score: 10 }
+      ]
+    },
+    {
+      dim: 3,
+      dimName: "Cadence & Burnout Buffer",
+      text: "How much of your typical workday is consumed by reactive firefighting and unplanned Slack pings?",
+      options: [
+        { label: "Under 20% — I have protected focus blocks and clear async norms", score: 100 },
+        { label: "20%–40% — manageable, with occasional hectic days", score: 70 },
+        { label: "40%–70% — I end most days exhausted with my top priorities untouched", score: 30 },
+        { label: "Over 70% — constant reactivity from morning until night", score: 10 }
+      ]
+    },
+    {
+      dim: 3,
+      dimName: "Cadence & Burnout Buffer",
+      text: "How often are you working nights or weekends just to catch up on your own tasks after meetings?",
+      options: [
+        { label: "Rarely — my workload fits inside sustainable hours", score: 100 },
+        { label: "Once or twice a month during peak launches", score: 75 },
+        { label: "Multiple nights every week", score: 25 },
+        { label: "Almost every night and weekend — I feel perpetually behind", score: 10 }
+      ]
+    },
+    {
+      dim: 3,
+      dimName: "Cadence & Burnout Buffer",
+      text: "Right now, how sustainable does your first year in management feel?",
+      options: [
+        { label: "Energizing — challenging, but I have a repeatable system", score: 100 },
+        { label: "Manageable — a few rough edges I want to tighten up", score: 70 },
+        { label: "Draining — I feel stretched thin and secretly miss being an IC", score: 30 },
+        { label: "Unsustainable — I’m close to burnout and need an immediate reset", score: 10 }
+      ]
+    }
+  ];
+
+  let answers = loadAnswers();
+  let isUnlocked = localStorage.getItem(STORAGE_UNLOCKED) === "true";
+  let currentQ = 0;
+
+  // Elements
+  const screenIntro = document.getElementById("screen-intro");
+  const screenQuiz = document.getElementById("screen-quiz");
+  const screenResults = document.getElementById("screen-results");
+  const topStatusPill = document.getElementById("topStatusPill");
+
+  const btnStart = document.getElementById("btnStart");
+  const btnPrev = document.getElementById("btnPrev");
+  const btnRetake = document.getElementById("btnRetake");
+  const qCounter = document.getElementById("qCounter");
+  const qPercent = document.getElementById("qPercent");
+  const progressFill = document.getElementById("progressFill");
+  const qDimension = document.getElementById("qDimension");
+  const qText = document.getElementById("qText");
+  const optionsList = document.getElementById("optionsList");
+
+  const totalScoreEl = document.getElementById("totalScore");
+  const verdictTitleEl = document.getElementById("verdictTitle");
+  const verdictSubEl = document.getElementById("verdictSub");
+  const dimGridEl = document.getElementById("dimGrid");
+  const freePreviewTextEl = document.getElementById("freePreviewText");
+  const paywallCard = document.getElementById("paywallCard");
+  const unlockedRoot = document.getElementById("unlockedRoot");
+  const codeInput = document.getElementById("codeInput");
+  const btnUnlock = document.getElementById("btnUnlock");
+  const codeError = document.getElementById("codeError");
+
+  function loadAnswers() {
+    try {
+      const raw = localStorage.getItem(STORAGE_ANSWERS);
+      if (!raw) return Array(QUESTIONS.length).fill(null);
+      const parsed = JSON.parse(raw);
+      if (Array.isArray(parsed) && parsed.length === QUESTIONS.length) return parsed;
+    } catch (e) {}
+    return Array(QUESTIONS.length).fill(null);
+  }
+
+  function saveAnswers() {
+    try {
+      localStorage.setItem(STORAGE_ANSWERS, JSON.stringify(answers));
+    } catch (e) {}
+  }
+
+  function checkAutoUnlock() {
+    const params = new URLSearchParams(window.location.search);
+    const paramCode = params.get("unlocked");
+    if (paramCode && paramCode.trim().toUpperCase() === ACCESS_CODE) {
+      isUnlocked = true;
+      localStorage.setItem(STORAGE_UNLOCKED, "true");
+      const cleanUrl = window.location.pathname + window.location.hash;
+      window.history.replaceState({}, document.title, cleanUrl);
+    }
+  }
+
+  function updateStatusPill() {
+    if (isUnlocked) {
+      topStatusPill.textContent = "Full Kit Unlocked";
+      topStatusPill.classList.add("unlocked");
+    } else {
+      topStatusPill.textContent = "18-Question Audit";
+      topStatusPill.classList.remove("unlocked");
+    }
+  }
+
+  function showScreen(name) {
+    screenIntro.classList.toggle("hidden", name !== "intro");
+    screenQuiz.classList.toggle("hidden", name !== "quiz");
+    screenResults.classList.toggle("hidden", name !== "results");
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  function renderQuestion() {
+    const q = QUESTIONS[currentQ];
+    const pct = Math.round((currentQ / QUESTIONS.length) * 100);
+    qCounter.textContent = `Question ${currentQ + 1} of ${QUESTIONS.length}`;
+    qPercent.textContent = `${pct}%`;
+    progressFill.style.width = `${pct}%`;
+    qDimension.textContent = q.dimName;
+    qText.textContent = q.text;
+    btnPrev.style.visibility = currentQ === 0 ? "hidden" : "visible";
+
+    optionsList.innerHTML = "";
+    const letters = ["A", "B", "C", "D"];
+    q.options.forEach((opt, idx) => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "option-btn" + (answers[currentQ] === idx ? " selected" : "");
+      btn.innerHTML = `<span class="option-letter">${letters[idx]}</span><span>${opt.label}</span>`;
+      btn.addEventListener("click", () => {
+        answers[currentQ] = idx;
+        saveAnswers();
+        Array.from(optionsList.children).forEach(el => el.classList.remove("selected"));
+        btn.classList.add("selected");
+        setTimeout(() => {
+          if (currentQ < QUESTIONS.length - 1) {
+            currentQ++;
+            renderQuestion();
+          } else {
+            renderResults();
+            showScreen("results");
+          }
+        }, 160);
+      });
+      optionsList.appendChild(btn);
+    });
+  }
+
+  function computeScores() {
+    const dimSums = [0, 0, 0, 0];
+    const dimCounts = [0, 0, 0, 0];
+    QUESTIONS.forEach((q, i) => {
+      const ansIdx = answers[i] !== null ? answers[i] : 1;
+      dimSums[q.dim] += q.options[ansIdx].score;
+      dimCounts[q.dim] += 1;
+    });
+
+    const dims = [
+      { key: "delegation", name: "Delegation & IC Trap", score: Math.round(dimSums[0] / dimCounts[0]) },
+      { key: "boundaries", name: "Boundaries & Hard Talks", score: Math.round(dimSums[1] / dimCounts[1]) },
+      { key: "upward", name: "Upward Alignment", score: Math.round(dimSums[2] / dimCounts[2]) },
+      { key: "cadence", name: "Cadence & Burnout Buffer", score: Math.round(dimSums[3] / dimCounts[3]) }
+    ];
+
+    // Weighted overall sustainability score: Delegation 30%, Boundaries 25%, Upward 25%, Cadence 20%
+    const total = Math.round(
+      dims[0].score * 0.30 +
+      dims[1].score * 0.25 +
+      dims[2].score * 0.25 +
+      dims[3].score * 0.20
+    );
+
+    const sorted = [...dims].sort((a, b) => a.score - b.score);
+    const weakest = sorted[0];
+    const strongest = sorted[sorted.length - 1];
+
+    let tier = "amber";
+    let verdict = "Yellow Alert — Rising Burnout Friction";
+    let sub = "You’re holding it together, but hidden leaks in delegation or boundaries will compound fast.";
+    if (total >= 75) {
+      tier = "green";
+      verdict = "Green Zone — Sustainable Leadership Rhythm";
+      sub = "Strong transition habits. Tighten your weakest dimension to scale cleanly.";
+    } else if (total < 50) {
+      tier = "red";
+      verdict = "Red Alert — High First-Year Burnout Risk";
+      sub = "You are absorbing too much IC work or upward pressure alone. Immediate 7-day triage needed.";
+    }
+
+    return { total, dims, weakest, strongest, tier, verdict, sub };
+  }
+
+  function getFreeInsight(res) {
+    const map = {
+      delegation: "Your primary risk is the classic IC-to-Manager Trap: you are still rescuing deliverables and absorbing your team’s 'monkeys.' Until ownership stays on their desk, your hours will keep expanding.",
+      boundaries: "Your primary risk is Boundary Erosion: avoiding direct feedback or softening standards for former peers creates quiet resentment and forces you to carry low-performance gaps yourself.",
+      upward: "Your primary risk is Sandwich-Layer Overload: saying 'yes' to unscheduled executive requests without forcing priority trade-offs puts all the organizational pressure directly on your shoulders.",
+      cadence: "Your primary risk is Reactive Firefighting: without structured 1:1 agendas and async boundaries, your calendar gets hijacked by status pings and your real leadership work spills into nights and weekends."
+    };
+    return map[res.weakest.key];
+  }
+
+  function renderResults() {
+    const res = computeScores();
+    totalScoreEl.textContent = res.total;
+    verdictTitleEl.textContent = res.verdict;
+    verdictSubEl.textContent = res.sub;
+
+    dimGridEl.innerHTML = "";
+    res.dims.forEach(d => {
+      const barColor = d.score >= 70 ? "var(--mint)" : (d.score >= 45 ? "var(--amber)" : "var(--red)");
+      const card = document.createElement("div");
+      card.className = "dim-card";
+      card.innerHTML = `
+        <div class="dim-top">
+          <span class="dim-name">${d.name}</span>
+          <span class="dim-pct">${d.score}%</span>
+        </div>
+        <div class="dim-bar">
+          <div class="dim-bar-fill" style="width:${d.score}%; background:${barColor};"></div>
+        </div>
+      `;
+      dimGridEl.appendChild(card);
+    });
+
+    freePreviewTextEl.textContent = getFreeInsight(res);
+    updateStatusPill();
+
+    if (isUnlocked) {
+      paywallCard.classList.add("hidden");
+      renderUnlockedPlaybook(res);
+    } else {
+      paywallCard.classList.remove("hidden");
+      unlockedRoot.innerHTML = "";
+    }
+  }
+
+  function buildPlaybookData() {
+    const hardTalks = [
+      {
+        title: "1. Managing a Former Peer (Boundary Reset)",
+        script: `"I really value our history working side by side—and I don't want that to feel weird now. In this new role, my job is to make sure the whole team hits our goals fairly and consistently. I’d love to align on how you like to receive feedback and what you need from me so we keep working great together."`,
+        tip: "Acknowledge the transition directly in Week 1–2. Never apologize for the promotion or hint that 'nothing has changed'—something did change."
+      },
+      {
+        title: "2. Addressing Missed Targets or Slipping Quality",
+        script: `"I want to flag something directly so it doesn't turn into a bigger issue. On [Project/Deliverable], we agreed on [Specific Standard/Date], and it landed at [Actual Result]. I know you’re capable of strong work—walk me through what got in the way, and let’s agree on how we prevent a repeat next week."`,
+        tip: "Stick to observable facts (Standard vs. Actual), not personality. Follow up with a 3-bullet recap in Slack or email."
+      },
+      {
+        title: "3. Handing the 'Monkey' Back (Stop Doing Their Work)",
+        script: `"I can see why this is tricky, and I’m glad you flagged it early. Before I jump in, take 15 minutes to write down the 2 options you’re considering and which one you’d recommend—then bring it back to me and we’ll decide together."`,
+        tip: "Never let a direct report leave your desk while you hold the next action item. Coach their thinking; keep execution on their plate."
+      }
+    ];
+
+    const oneOnOneTemplate = `30-MINUTE 1:1 AGENDA (COPY-PASTE INTO CALENDAR INVITE)
+• 00–10 min | Their Top Priorities & Blockers (What’s stuck? Where do you need air cover?)
+• 10–20 min | Feedback & Standards (1 specific win to reinforce + 1 area to tighten)
+• 20–25 min | Growth & Stretch (Skills, visibility, or career trajectory)
+• 25–30 min | Action Recap (Who owns what by next week — written in shared doc)`;
+
+    const delegationBrief = `4-STEP DELEGATION BRIEF (NO MICROMANAGING)
+1. Outcome ('Done' looks like): [Clear deliverable & quality bar]
+2. Why it matters: [Business context so they can make smart judgment calls]
+3. Decision Authority: [Decide & inform me / Recommend & confirm / Check before sending]
+4. Check-in & Deadline: [Mid-point pulse date] → [Final due date]`;
+
+    const upwardScripts = [
+      {
+        title: "Option A: Unscheduled Executive Request (Priority Trade-Off)",
+        script: `"We can definitely take on [New Request]. Right now the team is at 100% capacity on [Priority A] and [Priority B]. To hit this new deadline without burning the team out or dropping quality, which of those two should we pause or move to next month?"`,
+        tip: "Never say a flat 'no' upward—present a calm trade-off menu. It forces leadership to own the prioritization."
+      },
+      {
+        title: "Option B: Resetting Unrealistic IC + Manager Expectations",
+        script: `"I want to make sure I’m spending my time on what creates the highest leverage for the team this quarter. Right now, I’m spending ~60% of my week on legacy IC tasks, which leaves limited bandwidth for coaching and delivery oversight. Can we align on which IC deliverables I should transition to the team over the next 30 days?"`,
+        tip: "Frame shedding IC work as protecting team output, not asking for an easier workload."
+      }
+    ];
+
+    return { hardTalks, oneOnOneTemplate, delegationBrief, upwardScripts };
+  }
+
+  function renderUnlockedPlaybook(res) {
+    const data = buildPlaybookData();
+    const archetypeMap = {
+      delegation: "The Over-Functioning Player-Coach (IC Trap)",
+      boundaries: "The Harmony-First Manager (Boundary Erosion)",
+      upward: "The Sandwich-Layer Absorber (Upward Overload)",
+      cadence: "The Reactive Firefighter (Cadence Deficit)"
+    };
+    const archetype = archetypeMap[res.weakest.key];
+
+    unlockedRoot.innerHTML = `
+      <div class="playbook-actions">
+        <div class="playbook-btn-group">
+          <button id="btnCopyAll" class="btn-mint">Copy Full Playbook</button>
+          <button id="btnDownloadMd" class="btn-secondary">Download .MD</button>
+        </div>
+        <button id="btnLockKit" class="btn-secondary" style="font-size:12px;">Lock Kit</button>
+      </div>
+
+      <!-- MODULE 01 -->
+      <div class="module-card">
+        <div class="module-header">
+          <div>
+            <span class="module-badge">Module 01</span>
+            <h3 class="module-title">Burnout &amp; Transition Risk Diagnosis</h3>
+          </div>
+        </div>
+        <p style="font-size:14.5px; margin-bottom:10px;">
+          <strong>Primary Risk Pattern:</strong> ${archetype}<br>
+          <strong>Strongest Pillar:</strong> ${res.strongest.name} (${res.strongest.score}%) &nbsp;|&nbsp;
+          <strong>Immediate Leak:</strong> ${res.weakest.name} (${res.weakest.score}%)
+        </p>
+        <p style="font-size:14.5px; color:var(--ink-secondary);">
+          First-year managers rarely fail from lack of effort—they fail from applying individual-contributor habits to a leadership role. Your fastest relief over the next 7 days comes from plugging your <strong>${res.weakest.name}</strong> leak first using the scripts below.
+        </p>
+      </div>
+
+      <!-- MODULE 02 -->
+      <div class="module-card">
+        <div class="module-header">
+          <div>
+            <span class="module-badge">Module 02</span>
+            <h3 class="module-title">3 Hard Conversation Word-for-Word Scripts</h3>
+          </div>
+        </div>
+        ${data.hardTalks.map((h, i) => `
+          <div class="script-block ${i === 0 ? "mint-accent" : ""}">
+            <div class="script-label">
+              <span>${escapeHtml(h.title)}</span>
+              <button class="copy-mini" data-copy="hard-${i}">Copy</button>
+            </div>
+            <div id="script-hard-${i}">${escapeHtml(h.script)}</div>
+            <div class="pro-tip" style="margin-top:10px;"><strong>Pro Tip:</strong> ${escapeHtml(h.tip)}</div>
+          </div>
+        `).join("")}
+      </div>
+
+      <!-- MODULE 03 -->
+      <div class="module-card">
+        <div class="module-header">
+          <div>
+            <span class="module-badge">Module 03</span>
+            <h3 class="module-title">Delegation &amp; 30-Minute 1:1 Agenda Templates</h3>
+          </div>
+        </div>
+        <div class="script-block mint-accent">
+          <div class="script-label">
+            <span>30-MINUTE 1:1 AGENDA</span>
+            <button class="copy-mini" data-copy="oneonone">Copy</button>
+          </div>
+          <div id="script-oneonone">${escapeHtml(data.oneOnOneTemplate)}</div>
+        </div>
+        <div class="script-block">
+          <div class="script-label">
+            <span>4-STEP DELEGATION BRIEF</span>
+            <button class="copy-mini" data-copy="delegation">Copy</button>
+          </div>
+          <div id="script-delegation">${escapeHtml(data.delegationBrief)}</div>
+        </div>
+      </div>
+
+      <!-- MODULE 04 -->
+      <div class="module-card">
+        <div class="module-header">
+          <div>
+            <span class="module-badge">Module 04</span>
+            <h3 class="module-title">Upward Alignment &amp; Priority Pushback Scripts</h3>
+          </div>
+        </div>
+        ${data.upwardScripts.map((u, i) => `
+          <div class="script-block">
+            <div class="script-label">
+              <span>${escapeHtml(u.title)}</span>
+              <button class="copy-mini" data-copy="up-${i}">Copy</button>
+            </div>
+            <div id="script-up-${i}">${escapeHtml(u.script)}</div>
+            <div class="pro-tip" style="margin-top:10px;"><strong>Pro Tip:</strong> ${escapeHtml(u.tip)}</div>
+          </div>
+        `).join("")}
+      </div>
+
+      <!-- MODULE 05 -->
+      <div class="module-card">
+        <div class="module-header">
+          <div>
+            <span class="module-badge">Module 05</span>
+            <h3 class="module-title">7-Day Triage Checklist &amp; 30-Day Management Cadence</h3>
+          </div>
+        </div>
+        <p style="font-size:14px; font-weight:700; margin-bottom:6px;">7-Day Triage (Stop the Bleeding):</p>
+        <ul class="bullet-list">
+          <li><strong>Day 1–2:</strong> Audit your last 5 days of calendar &amp; Slack. Identify 2 recurring IC tasks you will hand off using the Module 03 Delegation Brief.</li>
+          <li><strong>Day 3:</strong> Move pure project status updates to an async Friday Slack thread—reclaim your 1:1s for blockers and coaching.</li>
+          <li><strong>Day 4–5:</strong> Have the 1 hard conversation you’ve been postponing (Module 02) and send a 3-bullet recap afterward.</li>
+          <li><strong>Day 6–7:</strong> Book a 20-minute upward alignment sync with your boss using Module 04 Option B.</li>
+        </ul>
+        <p style="font-size:14px; font-weight:700; margin:14px 0 6px;">30-Day Sustainable Cadence:</p>
+        <ul class="bullet-list">
+          <li><strong>Weekly:</strong> Fixed 30-min 1:1s + 1 async team status check + 2 protected 90-min deep-work blocks.</li>
+          <li><strong>Bi-Weekly:</strong> Upward risk &amp; priority check with your manager (no surprises).</li>
+          <li><strong>Monthly:</strong> 15-minute personal 'Stop Doing' review—ask what work crept back onto your plate and hand it back.</li>
+        </ul>
+      </div>
+    `;
+
+    unlockedRoot.querySelectorAll(".copy-mini").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const key = btn.getAttribute("data-copy");
+        const targetEl = document.getElementById("script-" + key);
+        if (targetEl) {
+          copyToClipboard(targetEl.textContent.trim(), btn);
+        }
+      });
+    });
+
+    const mdContent = generateMarkdown(res, data, archetype);
+
+    document.getElementById("btnCopyAll").addEventListener("click", function() {
+      copyToClipboard(mdContent, this, "Copied Playbook!");
+    });
+
+    document.getElementById("btnDownloadMd").addEventListener("click", () => {
+      const blob = new Blob([mdContent], { type: "text/markdown;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "First-Year-Manager-Survival-Playbook.md";
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    });
+
+    document.getElementById("btnLockKit").addEventListener("click", () => {
+      isUnlocked = false;
+      localStorage.removeItem(STORAGE_UNLOCKED);
+      renderResults();
+    });
+  }
+
+  function generateMarkdown(res, data, archetype) {
+    return `# First-Year Manager Survival Audit — Full Playbook
+
+## Overall Sustainability Score: ${res.total}/100 (${res.verdict})
+- Delegation & IC Trap: ${res.dims[0].score}%
+- Boundaries & Hard Talks: ${res.dims[1].score}%
+- Upward Alignment: ${res.dims[2].score}%
+- Cadence & Burnout Buffer: ${res.dims[3].score}%
+
+## Module 01: Burnout & Transition Risk Diagnosis
+- Primary Risk Pattern: ${archetype}
+- Strongest Pillar: ${res.strongest.name} (${res.strongest.score}%)
+- Immediate Leak: ${res.weakest.name} (${res.weakest.score}%)
+
+## Module 02: 3 Hard Conversation Scripts
+${data.hardTalks.map(h => `### ${h.title}\n${h.script}\n*Pro Tip: ${h.tip}*`).join("\n\n")}
+
+## Module 03: Delegation & 1:1 Templates
+${data.oneOnOneTemplate}
+
+${data.delegationBrief}
+
+## Module 04: Upward Alignment & Pushback Scripts
+${data.upwardScripts.map(u => `### ${u.title}\n${u.script}\n*Pro Tip: ${u.tip}*`).join("\n\n")}
+
+## Module 05: 7-Day Triage & 30-Day Cadence
+- Day 1-2: Hand off 2 recurring IC tasks using the 4-Step Delegation Brief
+- Day 3: Move status updates async; reclaim 1:1s for coaching
+- Day 4-5: Run 1 postponed hard conversation + 3-bullet recap
+- Day 6-7: Align upward on IC-to-Manager workload split
+
+---
+*Disclaimer: Educational leadership-preparation tool only. Not legal, HR, or clinical mental-health advice.*
+`;
+  }
+
+  function copyToClipboard(text, btn, doneLabel = "Copied!") {
+    const orig = btn.textContent;
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(() => {
+        btn.textContent = doneLabel;
+        setTimeout(() => btn.textContent = orig, 1600);
+      });
+    } else {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand("copy");
+      document.body.removeChild(ta);
+      btn.textContent = doneLabel;
+      setTimeout(() => btn.textContent = orig, 1600);
+    }
+  }
+
+  function escapeHtml(str) {
+    return str
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
+  // Event Listeners
+  btnStart.addEventListener("click", () => {
+    currentQ = 0;
+    renderQuestion();
+    showScreen("quiz");
+  });
+
+  btnPrev.addEventListener("click", () => {
+    if (currentQ > 0) {
+      currentQ--;
+      renderQuestion();
+    }
+  });
+
+  btnRetake.addEventListener("click", () => {
+    answers = Array(QUESTIONS.length).fill(null);
+    saveAnswers();
+    currentQ = 0;
+    renderQuestion();
+    showScreen("quiz");
+  });
+
+  function attemptManualUnlock() {
+    const val = (codeInput.value || "").trim().toUpperCase();
+    if (val === ACCESS_CODE) {
+      codeError.style.display = "none";
+      isUnlocked = true;
+      localStorage.setItem(STORAGE_UNLOCKED, "true");
+      codeInput.value = "";
+      renderResults();
+    } else {
+      codeError.style.display = "block";
+    }
+  }
+
+  btnUnlock.addEventListener("click", attemptManualUnlock);
+  codeInput.addEventListener("keydown", (e) => {
+    if (e.key === "Enter") attemptManualUnlock();
+  });
+
+  // Init
+  checkAutoUnlock();
+  updateStatusPill();
+
+  const allAnswered = answers.every(a => a !== null);
+  if (allAnswered) {
+    renderResults();
+    showScreen("results");
+  } else {
+    showScreen("intro");
+  }
+})();
+</script>
+</body>
+</html>
